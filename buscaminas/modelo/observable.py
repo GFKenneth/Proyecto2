@@ -1,8 +1,3 @@
-"""Patrón Observer: el modelo avisa cambios sin conocer a la vista.
-
-Responsable: Persona B.
-"""
-
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
@@ -10,16 +5,16 @@ from enum import Enum, auto
 
 
 class Evento(Enum):
-    CASILLA_CAMBIADA = auto()   # datos: {"fila": int, "columna": int}
-    PARTIDA_INICIADA = auto()   # primera jugada: aquí arranca el temporizador
+    CASILLA_CAMBIADA = auto()  # datos: {"fila": f, "columna": c}
+    PARTIDA_INICIADA = auto()  # primera casilla descubierta, arranca el temporizador
     PARTIDA_GANADA = auto()
-    PARTIDA_PERDIDA = auto()
+    PARTIDA_PERDIDA = auto()   # datos: {"fila": f, "columna": c} de la mina pisada
 
 
 class Observador(ABC):
     @abstractmethod
     def actualizar(self, evento: Evento, datos: dict | None = None) -> None:
-        """Se llama cuando el modelo emite un evento."""
+        ...
 
 
 class Observable:
@@ -27,13 +22,14 @@ class Observable:
         self._observadores: list[Observador] = []
 
     def suscribir(self, observador: Observador) -> None:
-        # TODO (Persona B)
-        raise NotImplementedError
+        if observador not in self._observadores:
+            self._observadores.append(observador)
 
     def desuscribir(self, observador: Observador) -> None:
-        # TODO (Persona B)
-        raise NotImplementedError
+        if observador in self._observadores:
+            self._observadores.remove(observador)
 
     def _notificar(self, evento: Evento, datos: dict | None = None) -> None:
-        # TODO (Persona B)
-        raise NotImplementedError
+        # se itera una copia por si un observador se desuscribe al ser notificado
+        for observador in list(self._observadores):
+            observador.actualizar(evento, datos)

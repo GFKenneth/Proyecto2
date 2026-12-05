@@ -1,12 +1,6 @@
-"""Patrón Factory: crea juegos a partir del nombre de un nivel.
-
-Agregar un nivel nuevo = registrar una Dificultad, sin modificar código existente.
-Responsable: Persona B.
-"""
-
 from __future__ import annotations
 
-from buscaminas.modelo.colocacion import EstrategiaColocacion
+from buscaminas.modelo.colocacion import ColocacionAleatoria, EstrategiaColocacion
 from buscaminas.modelo.dificultad import DIFICIL, FACIL, MEDIO, Dificultad
 from buscaminas.modelo.juego import Juego
 
@@ -18,14 +12,18 @@ class FabricaJuego:
             self.registrar(nivel)
 
     def registrar(self, dificultad: Dificultad) -> None:
-        # TODO (Persona B): validar que minas < filas * columnas
-        raise NotImplementedError
+        if dificultad.nombre in self._niveles:
+            raise ValueError(f"el nivel {dificultad.nombre} ya existe")
+        if dificultad.minas >= dificultad.filas * dificultad.columnas:
+            raise ValueError("las minas deben ser menos que las casillas")
+        self._niveles[dificultad.nombre] = dificultad
 
     def niveles(self) -> list[str]:
-        # TODO (Persona B)
-        raise NotImplementedError
+        return list(self._niveles)
 
     def crear(self, nombre: str, estrategia: EstrategiaColocacion | None = None) -> Juego:
-        """Crea un Juego. Si no se da estrategia, usa ColocacionAleatoria."""
-        # TODO (Persona B)
-        raise NotImplementedError
+        if nombre not in self._niveles:
+            raise KeyError(nombre)
+        if estrategia is None:
+            estrategia = ColocacionAleatoria()
+        return Juego(self._niveles[nombre], estrategia)
