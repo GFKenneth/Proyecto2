@@ -1,14 +1,9 @@
-"""Controlador: traduce eventos de la vista en llamadas al modelo.
-
-También maneja el temporizador (el modelo no conoce a Tkinter).
-Responsable: Persona C.
-"""
-
 from __future__ import annotations
 
 from buscaminas.modelo.fabrica import FabricaJuego
 
 
+# el temporizador estará aquí porque el modelo no conoce a Tkinter
 class Controlador:
     def __init__(self) -> None:
         self.fabrica = FabricaJuego()
@@ -17,7 +12,6 @@ class Controlador:
         self.segundos = 0
 
     def iniciar(self) -> None:
-        """Crea la ventana, la primera partida y arranca el mainloop."""
         # TODO (Persona C)
         raise NotImplementedError
 
@@ -34,6 +28,6 @@ class Controlador:
         raise NotImplementedError
 
     def _tick(self) -> None:
-        """Cuenta segundos con root.after(1000, ...). Solo corre si la partida sigue."""
+        # cuenta los segundos con after(1000, ...) y solo corre si la partida sigue
         # TODO (Persona C)
         raise NotImplementedError

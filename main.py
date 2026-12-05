@@ -1,5 +1,3 @@
-"""Punto de entrada del Buscaminas."""
-
 from buscaminas.controlador.controlador import Controlador
 
 

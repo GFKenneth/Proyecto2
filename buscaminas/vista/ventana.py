@@ -1,8 +1,3 @@
-"""Interfaz gráfica (Tkinter). Es un Observador del modelo.
-
-Responsable: Persona C.
-"""
-
 from __future__ import annotations
 
 import tkinter as tk
@@ -19,12 +14,10 @@ class VistaBuscaminas(Observador):
         self.controlador = controlador
 
     def construir_tablero(self, filas: int, columnas: int) -> None:
-        """Crea la cuadrícula de botones/canvas. Enlaza clic izquierdo y derecho."""
         # TODO (Persona C)
         raise NotImplementedError
 
     def actualizar(self, evento: Evento, datos: dict | None = None) -> None:
-        """Reacciona a los eventos del modelo (Observer)."""
         # TODO (Persona C)
         raise NotImplementedError
 
@@ -33,6 +26,6 @@ class VistaBuscaminas(Observador):
         raise NotImplementedError
 
     def mostrar_minas(self) -> None:
-        """Al perder, revela dónde estaban todas las minas."""
+        # Esto solo descubre la mina pisada, las demas se leen con tiene_mina
         # TODO (Persona C)
         raise NotImplementedError
