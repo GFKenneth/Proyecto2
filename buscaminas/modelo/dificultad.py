@@ -1,5 +1,3 @@
-"""Niveles de dificultad (datos puros)."""
-
 from __future__ import annotations
 
 from dataclasses import dataclass
